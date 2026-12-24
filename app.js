@@ -91,4 +91,8 @@ if (box) {
   box.onclick = e => e.target === box && box.close();
   box.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 }
+
+// Pause the bike when it is off screen
+const rides = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('still', !e.isIntersecting)));
+$$('.ride').forEach(r => rides.observe(r));
 }
