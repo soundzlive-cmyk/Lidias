@@ -249,8 +249,6 @@ a[href^="tel:"]{white-space:nowrap}
 .tv{position:absolute;mix-blend-mode:screen;background:#2f7dff;opacity:.5;animation:tv 3.4s var(--d) steps(1) infinite}
 .traffic{position:absolute;inset:0;z-index:2;pointer-events:none}
 .car{position:absolute;left:0;width:46%;height:3px;border-radius:9px;background:linear-gradient(90deg,#fff0,var(--c));box-shadow:0 0 12px var(--c);opacity:.8;animation:car var(--t) var(--d) linear infinite}
-.pass{position:absolute;left:0;bottom:1%;width:clamp(190px,30cqw,460px);aspect-ratio:1850/1160;transform:translateX(-140%);animation:pass-by 8s 1s linear infinite}
-.pass .bike{width:100%;bottom:4%}
 #hold{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;padding:0;border:1px solid #fff6;border-radius:50%;background:#080506b3;display:grid;place-items:center;cursor:pointer}
 #hold::before{content:"";width:13px;height:15px;border:solid #fff;border-width:0 4px}
 .paused #hold::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:#0000 #0000 #0000 #fff;margin-left:3px}
@@ -264,7 +262,6 @@ a[href^="tel:"]{white-space:nowrap}
 @keyframes buzz{0%,100%{opacity:0}61%{opacity:1}62%{opacity:0}63.5%{opacity:1}65%{opacity:0}66%{opacity:.8}67%{opacity:0}}
 @keyframes tv{0%{background:#2f7dff;opacity:.55}18%{background:#2fd06a;opacity:.45}37%{background:#fff;opacity:.35}45%{background:#2f7dff;opacity:.6}66%{background:#ff5a3c;opacity:.45}82%{background:#2fd06a;opacity:.3}}
 @keyframes car{from{transform:translateX(-110%)}to{transform:translateX(230%)}}
-@keyframes pass-by{from{transform:translateX(-140%)}45%,to{transform:translateX(calc(100cqw + 45%))}}
 @keyframes pan{from{transform:scale(1.03)}to{transform:scale(1.13) translate(-2.5%,-1.5%)}}
 @keyframes lights{from{transform:translate(-9%,-5%)}to{transform:translate(10%,7%) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){#hold{display:none}}
