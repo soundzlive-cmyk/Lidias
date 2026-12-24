@@ -94,10 +94,32 @@ if (box) {
 
 // Pause moving scenes when they are off screen
 const rides = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('still', !e.isIntersecting)));
-$$('.ride, .shade, .hero').forEach(r => rides.observe(r));
+$$('.shade, .hero').forEach(r => rides.observe(r));
 const hold = $('#hold');
 if (hold) hold.onclick = () => {
   const on = $('#banner').classList.toggle('paused');
   hold.setAttribute('aria-label', on ? 'Play motion' : 'Pause motion');
 };
+
+// Bike slideshow: changes every 4 seconds, with dots, swipe and pause
+$$('.slides').forEach(box => {
+  const pics = [...box.querySelectorAll('img')], dots = [...box.querySelectorAll('.dots button:not(.play)')], play = box.querySelector('.play');
+  let at = 0, seen = false, timer, on = !matchMedia('(prefers-reduced-motion: reduce)').matches, x0 = null;
+  const show = i => {
+    at = (i + pics.length) % pics.length;
+    pics.forEach((p, n) => { p.classList.toggle('on', n === at); if (n === at || n === at + 1) p.loading = 'eager'; });
+    dots.forEach((d, n) => n === at ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+  };
+  const run = () => {
+    clearInterval(timer);
+    if (on && seen) timer = setInterval(() => show(at + 1), 4000);
+    play.classList.toggle('go', !on); play.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+  };
+  dots.forEach((d, n) => d.onclick = () => { show(n); run(); });
+  play.onclick = () => { on = !on; run(); };
+  box.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive: true});
+  box.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { show(at + (dx < 0 ? 1 : -1)); run(); } });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(box);
+  show(0); run();
+});
 }
