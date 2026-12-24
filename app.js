@@ -92,7 +92,12 @@ if (box) {
   box.onkeydown = e => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); };
 }
 
-// Pause the bike when it is off screen
+// Pause moving scenes when they are off screen
 const rides = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('still', !e.isIntersecting)));
-$$('.ride').forEach(r => rides.observe(r));
+$$('.ride, .shade, .hero').forEach(r => rides.observe(r));
+const hold = $('#hold');
+if (hold) hold.onclick = () => {
+  const on = $('#banner').classList.toggle('paused');
+  hold.setAttribute('aria-label', on ? 'Play motion' : 'Pause motion');
+};
 }
