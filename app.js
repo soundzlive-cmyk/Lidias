@@ -122,4 +122,15 @@ $$('.slides').forEach(box => {
   new IntersectionObserver(es => { seen = es[0].isIntersecting; run(); }).observe(box);
   show(0); run();
 });
+
+// Silent video: plays while on screen, with a pause button
+$$('.clip').forEach(box => {
+  const v = box.querySelector('video'), b = box.querySelector('button');
+  let want = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+  const sync = () => want && seen ? v.play().catch(() => {}) : v.pause();
+  v.muted = true;
+  v.onplay = v.onpause = () => { b.classList.toggle('on', !v.paused); b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video'); };
+  b.onclick = () => { want = v.paused; sync(); };
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; sync(); }, {threshold: .25}).observe(box);
+});
 }
