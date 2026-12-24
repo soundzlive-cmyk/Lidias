@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soundzlive-cmyk.github.io/Lidias/sitemap.xml
